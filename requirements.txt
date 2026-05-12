@@ -1,0 +1,59 @@
+# 📐 Calculadora de Materiales — Promob
+
+App web para procesar listados PDF de Promob y calcular automáticamente
+tableros, chapacanto y despiece visual.
+
+---
+
+## ¿Qué hace?
+- Sube un PDF exportado de Promob
+- Extrae todas las piezas M2
+- Calcula cuántos tableros necesitas por material
+- Calcula metros de chapacanto
+- Muestra el despiece visual de cada tablero
+- Genera un Excel descargable con el resumen completo
+
+---
+
+## Cómo subir a Render.com (GRATIS)
+
+### Paso 1 — Crear cuenta en GitHub
+1. Ve a https://github.com y crea una cuenta gratuita
+
+### Paso 2 — Subir el código
+1. En GitHub, clic en **New repository**
+2. Nómbralo `calculadora-promob`
+3. Sube todos estos archivos:
+   - app.py
+   - requirements.txt
+   - Procfile
+   - templates/index.html
+
+### Paso 3 — Crear la app en Render
+1. Ve a https://render.com y crea una cuenta gratuita
+2. Clic en **New → Web Service**
+3. Conecta tu repositorio de GitHub
+4. Configura:
+   - **Name**: calculadora-promob
+   - **Runtime**: Python 3
+   - **Build Command**: `pip install -r requirements.txt`
+   - **Start Command**: `gunicorn app:app`
+5. Clic en **Create Web Service**
+6. En ~2 minutos tendrás tu link: `https://calculadora-promob.onrender.com`
+
+### Paso 4 — Compartir
+Comparte ese link con tu equipo. ¡Listo!
+
+---
+
+## Parámetros configurables (en app.py)
+- `TABLERO_W = 1220`  — ancho del tablero en mm
+- `TABLERO_H = 2440`  — alto del tablero en mm
+- `FACTOR_DESP = 1.10` — factor de desperdicio (10%)
+
+---
+
+## Notas
+- Funciona con PDFs de cualquier tamaño
+- Si hay varios materiales, los procesa por separado
+- El despiece es interactivo: pasa el cursor sobre cada pieza para ver detalles
